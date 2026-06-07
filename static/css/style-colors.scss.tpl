@@ -1147,3 +1147,150 @@ input[type=number] {
   }
 
 }
+
+{#/*============================================================================
+  #Premium Theme Overrides (Google AI Premium Design Upgrade)
+==============================================================================*/#}
+
+// Global Fade In animation
+@keyframes premiumFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  animation: premiumFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Product Grid Card Improvements
+.item-product {
+  background: rgba($main-foreground, 0.015);
+  border: 1px solid rgba($main-foreground, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+  overflow: hidden;
+  
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($primary-color, 0.25);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    
+    .item-image {
+      transform: scale(1.04);
+    }
+  }
+  
+  .item-image {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+// Name & Price Typography
+.item-name {
+  font-family: $heading-font;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 12px;
+  color: $main-foreground;
+  transition: color 0.3s ease;
+  
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+.item-price {
+  font-family: $heading-font;
+  font-size: 18px;
+  font-weight: 700;
+  color: $primary-color;
+}
+
+.price-compare {
+  font-size: 13px;
+  color: rgba($main-foreground, 0.4);
+  text-decoration: line-through;
+  margin-right: 8px;
+}
+
+// Buttons & Interactions
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: none; // more modern look
+  
+  &-primary {
+    background: linear-gradient(135deg, $primary-color 0%, darken($primary-color, 12%) 100%);
+    border: none;
+    box-shadow: 0 4px 14px rgba($primary-color, 0.3);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba($primary-color, 0.4);
+      opacity: 1;
+    }
+    
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+  
+  &-secondary {
+    background: transparent;
+    color: $main-foreground;
+    border: 1px solid rgba($main-foreground, 0.2);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba($main-foreground, 0.05);
+      border-color: $main-foreground;
+      opacity: 1;
+    }
+  }
+}
+
+// Glassmorphism Header (Light and Dark)
+.head-light, .head-dark {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba($main-foreground, 0.06);
+}
+
+.head-light {
+  background-color: rgba($main-background, 0.85) !important;
+}
+
+.head-dark {
+  background-color: rgba($main-foreground, 0.85) !important;
+}
+
+// Subtly animate and round badge labels
+.label {
+  border-radius: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  
+  &-accent {
+    background: $accent-color;
+    color: $main-background;
+  }
+}
